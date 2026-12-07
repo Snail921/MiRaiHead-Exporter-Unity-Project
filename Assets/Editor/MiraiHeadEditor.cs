@@ -15,7 +15,12 @@ public class MiraiHeadEditor : Editor
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Export Tools", EditorStyles.boldLabel);
 
-        if (GUILayout.Button("Export AssetBundle", GUILayout.Height(30)))
+        Color previousBackgroundColor = GUI.backgroundColor;
+        GUI.backgroundColor = new Color(0.45f, 0.8f, 1f);
+        bool exportClicked = GUILayout.Button("Export AssetBundle", GUILayout.Height(30));
+        GUI.backgroundColor = previousBackgroundColor;
+
+        if (exportClicked)
         {
             ExportSpecificBundle();
         }
